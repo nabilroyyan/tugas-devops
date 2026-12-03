@@ -1,0 +1,5 @@
+.DS_Store
+
+# Perangkat lokal / preferensi editor
+.commandcode/
+.vscode/
