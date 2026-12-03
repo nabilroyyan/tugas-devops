@@ -17,11 +17,19 @@ else
         fi
     }
 
-    sed -i "s/change-me-app-admin/$(random_hex)/" .env
-    sed -i "s/change-me-app-writer/$(random_hex)/" .env
-    sed -i "s/change-me-log-admin/$(random_hex)/" .env
-    sed -i "s/change-me-log-writer/$(random_hex)/" .env
-    sed -i "s/change-me-session-secret/$(random_hex)/" .env
+    sed_inplace() {
+        if sed --version >/dev/null 2>&1; then
+            sed -i "$@"
+        else
+            sed -i '' "$@"
+        fi
+    }
+
+    sed_inplace "s/change-me-app-admin/$(random_hex)/" .env
+    sed_inplace "s/change-me-app-writer/$(random_hex)/" .env
+    sed_inplace "s/change-me-log-admin/$(random_hex)/" .env
+    sed_inplace "s/change-me-log-writer/$(random_hex)/" .env
+    sed_inplace "s/change-me-session-secret/$(random_hex)/" .env
     echo "[PASS] .env dibuat dengan credential acak."
 fi
 

@@ -114,6 +114,20 @@ curl -fsS http://127.0.0.1:2020/api/v1/health
 
 **Keterangan.** Pendaftaran normal dibuat (request ID `REQ-f9a0a32a29d44cd6aba981684b922be6`), status akhir **`VERIFIED`** pada `attempt 1`.
 
+**Tampilan aplikasi saat berjalan (browser).** Portal dapat diakses pada `http://127.0.0.1:8080` dan alur manual berikut dijalankan langsung di browser.
+
+![UI login](gambar/24-ui-login.png)
+
+**Keterangan.** Halaman login portal terbuka normal. Akun sintetis `student` / `StudentLab!2026` dimasukkan pada formulir.
+
+![UI formulir](gambar/25-ui-form.png)
+
+**Keterangan.** Setelah login berhasil, formulir pendaftaran tampil dengan data sintetis (nama, email, program studi) yang siap dikirim.
+
+![UI status](gambar/26-ui-status.png)
+
+**Keterangan.** Halaman **Status** menampilkan hasil verifikasi worker: transaksi baru `VERIFIED` (`attempt 1`), sedangkan dua transaksi dari skenario timeout tetap `FAILED` (`attempt 3`, `VERIFY-TIMEOUT`). Badge **Mode insiden** menunjukkan `none` setelah mode dikembalikan. Jadi aplikasi benar-benar berjalan end-to-end, bukan hanya container `Up`.
+
 ### 9. Database Transaksi
 
 ```bash
